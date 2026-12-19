@@ -31,6 +31,11 @@ wave_colors = random.choice([
 ])
 speed = random.choice(["0.06", "0.08", "0.10"])
 
+# NAYA CHANGE - Duration har roz thori alag hogi
+extra_seconds = random.randint(1, 59)
+total_duration = 8 * 3600 + extra_seconds
+print(f"Aaj ki video: 8 Ghante {extra_seconds} Second ki hogi")
+
 print(f"Today Style -> Hue:{hue} Bright:{brightness:.2f} Sat:{saturation:.2f} Flip:{flip} Zoom:{crop_zoom} Wave:{wave_colors}")
 
 cmd = [
@@ -43,7 +48,7 @@ cmd = [
     f"[a1]showwaves=s=1280x120:mode=line:rate=30:colors={wave_colors}[wave];"
     "[bg][wave]overlay=0:600:format=yuv420[v]",
     "-map", "[v]", "-map", "[a2]",
-    "-t", "28800", "-c:v", "libx264", "-pix_fmt", "yuv420p",
+    "-t", str(total_duration), "-c:v", "libx264", "-pix_fmt", "yuv420p",
     "-c:a", "aac", "-b:a", "128k", "-shortest", "final_8h.mp4"
 ]
 subprocess.run(cmd)
